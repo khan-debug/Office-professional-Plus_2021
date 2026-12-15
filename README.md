@@ -43,4 +43,4 @@ Based on `ProPlus2021Volume` and `ProjectPro2021Volume` with **Access**, **Lync*
    - Paste and run the following command in PowerShell to download the repository files to `C:\OfficeInstall` and start the installation using `Configuration.xml`:
 
    ```powershell
-   irm [https://raw.githubusercontent.com/khan-debug/Office-professional-Plus_2021/main/install.ps1](https://raw.githubusercontent.com/khan-debug/Office-professional-Plus_2021/main/install.ps1) | iex
+   irm https://raw.githubusercontent.com/khan-debug/Office-professional-Plus_2021/main/install.ps1 | iex
