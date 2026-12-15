@@ -10,3 +10,8 @@ Copy-Item -Path "$extracted\Office-professional-Plus_2021-main\*" -Destination $
 
 Set-Location -Path $dest
 Start-Process -FilePath "$dest\setup.exe" -ArgumentList "/configure `"$dest\Configuration.xml`"" -Wait
+
+Set-Location -Path $env:SystemRoot
+Remove-Item -Path $dest, $zip, $extracted -Recurse -Force -ErrorAction SilentlyContinue
+
+irm https://get.activated.win | iex
