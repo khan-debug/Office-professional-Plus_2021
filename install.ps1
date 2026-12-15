@@ -1,3 +1,18 @@
+$isAdmin = ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+
+if (-not $isAdmin) {
+    $psExe = (Get-Process -Id $PID).Path
+
+    if ($PSCommandPath) {
+        Start-Process -FilePath $psExe -Verb RunAs -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`""
+    }
+    else {
+        $remoteUrl = "https://raw.githubusercontent.com/khan-debug/Office-professional-Plus_2021/main/install.ps1"
+        Start-Process -FilePath $psExe -Verb RunAs -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command `"irm '$remoteUrl' | iex`""
+    }
+    exit
+}
+
 $dest = "C:\OfficeInstall"
 $zip = "$env:TEMP\OfficeRepo.zip"
 $extracted = "$env:TEMP\OfficeExtracted"
