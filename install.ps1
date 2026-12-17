@@ -9,6 +9,7 @@ $Repo     = 'khan-debug/Office-professional-Plus_2021'
 $Branch   = 'main'
 $Language = 'en-us'
 
+
 # ---------------------------------------------------------------
 # 1. Self-elevate (works from file or from: irm <url> | iex)
 # ---------------------------------------------------------------
@@ -181,6 +182,7 @@ if (-not (Read-YesNo "`nProceed with install?" $true)) {
 $dest      = 'C:\OfficeInstall'
 $zip       = "$env:TEMP\OfficeRepo.zip"
 $extracted = "$env:TEMP\OfficeExtracted"
+$installOk = $false
 
 try {
     New-Item -ItemType Directory -Path $dest, $extracted -Force | Out-Null
@@ -201,6 +203,7 @@ try {
         Write-Host "setup.exe exited with code $($p.ExitCode)." -ForegroundColor Red
     }
     else {
+        $installOk = $true
         Write-Host 'Done.' -ForegroundColor Green
     }
 }
@@ -212,4 +215,17 @@ finally {
     Remove-Item -Path $dest, $zip, $extracted -Recurse -Force -ErrorAction SilentlyContinue
 }
 
+# ---------------------------------------------------------------
+# 8. Optional activation
+# ---------------------------------------------------------------
+if ($installOk) {
+    if ($ver.Retail) {
+        Write-Host "`nMicrosoft 365: open any Office app and sign in with your subscription account to activate." -ForegroundColor Cyan
+    }
+    elseif (Read-YesNo "`nWant to activate Office?") {
+        irm https://get.activated.win | iex
+    }
+}
+
 Read-Host 'Press Enter to close'
+
