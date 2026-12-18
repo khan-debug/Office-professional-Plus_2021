@@ -7,7 +7,7 @@ Lightweight, no-bloat Microsoft Office installer. Pick the Office version and th
 Open PowerShell and run:
 
 ```powershell
-irm https://raw.githubusercontent.com/khan-debug/Office-professional-Plus_2021/main/install.ps1 | iex
+https://raw.githubusercontent.com/khan-debug/YonkOfficeInstaller/main/install.ps1
 ```
 
 The script asks for administrator permission (UAC) by itself if it needs it.
