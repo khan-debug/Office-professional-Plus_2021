@@ -7,7 +7,7 @@ Lightweight, no-bloat Microsoft Office installer. Pick the Office version and th
 Open PowerShell and run:
 
 ```powershell
-https://raw.githubusercontent.com/khan-debug/YonkOfficeInstaller/main/install.ps1
+irm https://raw.githubusercontent.com/khan-debug/YonkOfficeInstaller/main/install.ps1 | iex
 ```
 
 The script asks for administrator permission (UAC) by itself if it needs it.
