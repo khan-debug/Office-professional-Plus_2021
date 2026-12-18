@@ -1,46 +1,62 @@
-# Office Professional Plus 2021 & Project Professional 2021 Installer
+# Office Installer
 
-Automated installation setup using the Office Deployment Tool (`setup.exe`), `Configuration.xml`, and `install.ps1`.
+Lightweight, no-bloat Microsoft Office installer. Pick the Office version and the apps you want, and it does the rest using the Office Deployment Tool.
 
-## Configuration Overview
+## Quick Install
 
-- **Architecture:** 64-bit (`OfficeClientEdition="64"`)
-- **Update Channel:** `PerpetualVL2021` (Automatic updates enabled)
-- **Language:** English (`en-us`)
-- **Products Included:**
-  - **Office Professional Plus 2021 Volume** (`ProPlus2021Volume`)
-  - **Project Professional 2021 Volume** (`ProjectPro2021Volume`)
-- **Additional Options:**
-  - Removes older MSI-based Office installations (`<RemoveMSI />`)
-  - Sets `AUTOACTIVATE` to `1` and `FORCEAPPSHUTDOWN` to `FALSE`
-  - Applies user format defaults for Excel (`defaultformat = 51`, `.xlsx`) and PowerPoint (`defaultformat = 27`, `.pptx`)
+Open PowerShell and run:
 
-## What Apps Will Be Installed
+```powershell
+irm https://raw.githubusercontent.com/khan-debug/Office-professional-Plus_2021/main/install.ps1 | iex
+```
 
-Based on `ProPlus2021Volume` and `ProjectPro2021Volume` with **Access**, **Lync** (Skype for Business), **OneDrive**, and **Publisher** excluded in `Configuration.xml`:
+The script asks for administrator permission (UAC) by itself if it needs it.
 
-### Included Apps
-- **Word**
-- **Excel**
-- **PowerPoint**
-- **Outlook**
-- **Project** (Project Professional 2021)
+## How to Use
 
-### Excluded Apps
-- **Access** (`<ExcludeApp ID="Access" />`)
-- **Lync / Skype for Business** (`<ExcludeApp ID="Lync" />`)
-- **OneDrive** (`<ExcludeApp ID="OneDrive" />`)
-- **Publisher** (`<ExcludeApp ID="Publisher" />`)
+1. Run the command above.
+2. **Choose a version:**
+   - Office 2019 Pro Plus
+   - Office 2021 Pro Plus *(default, press Enter)*
+   - Office 2024 Pro Plus (LTSC)
+   - Microsoft 365 Apps (latest, needs a subscription sign-in)
+3. **Choose apps:** type numbers separated by commas (example: `1,2,4`), press Enter for all apps, or `0` for none.
+4. **Extras:** answer `y` or `n` for Project Pro and Visio Pro.
+5. *(Perpetual versions only)* Optionally enter a product key, or press Enter to skip.
+6. Review the summary and confirm. The install starts.
 
-*(Note: Depending on your `Configuration.xml` product definitions, OneNote may or may not be included unless explicitly excluded or configured otherwise.)*
+## Available Apps
 
-## How to Install (Order of Steps)
+| # | App | Notes |
+|---|-----|-------|
+| 1 | Word | |
+| 2 | Excel | |
+| 3 | PowerPoint | |
+| 4 | Outlook | |
+| 5 | OneNote | |
+| 6 | Access | |
+| 7 | Publisher | 2019 / 2021 only |
+| 8 | Skype for Business | |
+| 9 | OneDrive | |
+| 10 | Teams | |
 
-1. **Open PowerShell as Administrator**
-   - Press `Win`, type **PowerShell**, right-click **Windows PowerShell** (or **Terminal**), and select **Run as administrator**.
+Optional extras: **Project Professional** and **Visio Professional**.
 
-2. **Run the One-Line Install Command**
-   - Paste and run the following command in PowerShell to download the repository files to `C:\OfficeInstall` and start the installation using `Configuration.xml`:
+Anything you don't select is left out of the install.
 
-   ```powershell
-   irm https://raw.githubusercontent.com/khan-debug/Office-professional-Plus_2021/main/install.ps1 | iex
+## What It Does
+
+- Detects 32-bit or 64-bit Windows and installs the matching edition
+- Installs in English (`en-us`)
+- Keeps automatic updates enabled
+- Removes older MSI-based Office installs
+- Sets default save formats: Excel `.xlsx`, PowerPoint `.pptx`
+- Cleans up all temporary installer files when finished
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `install.ps1` | The installer script |
+| `setup.exe` | Office Deployment Tool |
+| `README.md` | This file |
