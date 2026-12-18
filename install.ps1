@@ -214,18 +214,23 @@ finally {
     Set-Location -Path $env:SystemRoot
     Remove-Item -Path $dest, $zip, $extracted -Recurse -Force -ErrorAction SilentlyContinue
 }
-
 # ---------------------------------------------------------------
 # 8. Optional activation
 # ---------------------------------------------------------------
 if ($installOk) {
-    if ($ver.Retail) {
-        Write-Host "`nMicrosoft 365: open any Office app and sign in with your subscription account to activate." -ForegroundColor Cyan
-    }
-    elseif (Read-YesNo "`nWant to activate Office?") {
-        irm https://get.activated.win | iex
+    while ($true) {
+        $choice = (Read-Host "`nWant to activate Office? [Y/n]").Trim().ToLowerInvariant()
+        if ($choice -eq "" -or $choice -eq "y" -or $choice -eq "yes") {
+            irm https://get.activated.win | iex
+            break
+        }
+        elseif ($choice -eq "n" -or $choice -eq "no") {
+            break
+        }
+        else {
+            Write-Host "Please enter Y or N." -ForegroundColor Yellow
+        }
     }
 }
 
 Read-Host 'Press Enter to close'
-
